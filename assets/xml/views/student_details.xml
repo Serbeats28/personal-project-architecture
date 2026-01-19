@@ -1,0 +1,28 @@
+<config access_key="student_details" open_access_key="student_details.Open" new_access_key="student_details.New" open_form="form/student_details" new_form="form/student_details" fetch="15">
+    <parameters>
+        <parameter name="user_id" value="session_id" visible="false"></parameter>
+        <parameter name="year_level" caption="Year Level" type="look_up" width="70" inputWidth="180" value="-1" data_look_up_source="year_level" visible="true"></parameter>
+        <parameter name="section" caption="Section" type="look_up" width="60" inputWidth="150" value="-1" data_look_up_source="section" visible="true"></parameter>
+    </parameters>
+
+    <columns is_enable_check_box="true" is_enable_footer="true">
+        <column name="Id" headerText="Id" visible="false" scope="col" width="200"></column>
+        <column name="student_number" headerText="Student Number" visible="true" scope="col" width="200" footer="total_count"></column>
+        <column name="first_name" headerText="First Name" visible="true" scope="col" width="200"></column>
+        <column name="last_name" headerText="Last Name" visible="true" scope="col" width="200"></column>
+        <column name="year_level" headerText="Year Level" visible="true" scope="col" width="200"></column>
+        <column name="section" headerText="Section" visible="true" scope="col" width="200"></column>
+        
+    </columns>
+
+    <commandtext>
+        SELECT st.id AS Id, st.student_number AS student_number, st.first_name AS first_name, st.last_name AS last_name,
+            stl.name AS year_level, sc.name AS section, COUNT(*)OVER() AS js_total_rows
+        FROM student_details st 
+            LEFT JOIN student_year_level stl ON stl.id = st.year_level_id 
+            LEFT JOIN sections sc ON sc.id = st.section_id 
+        WHERE st.user_id = :user_id AND (:year_level = -1 OR st.year_level_id = :year_level) AND (:section = -1 OR st.section_id = :section)
+        ORDER BY st.last_name ASC
+        LIMIT :fetch OFFSET :offset 
+    </commandtext>
+</config>

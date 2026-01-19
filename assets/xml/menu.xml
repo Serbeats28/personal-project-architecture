@@ -1,0 +1,13 @@
+<menu>
+    <item id="dashboard" value="Dashboard" view="core/dashboard" access_key="always_show" description="Dashboard" />
+    <items id="student_management" value="Student Management" view="" description="Student Management" access_key="student_management">
+        <item id="student_details" value="Student Details" view="core/grid_view?student_details" access_key="student_details" description="Details" />
+        <item id="student_attendance" value="Student Attendance" view="core/grid_view?student_attendance" access_key="student_attendance" description="Attendance" />
+    </items>
+    <items id="teacher_management" value="Teacher Management" view="" description="Teacher Management">
+        <item id="teacher_schedule" value="Teacher Schedule" view="core/grid_view?teacher_schedule" access_key="teacher_schedule" description="Schedule" />
+        <item id="teacher_subject" value="Teacher Subject" view="core/grid_view?teacher_subject" access_key="teacher_subject" description="Subject" />
+    </items>
+    <item id="users" value="Users" view="core/grid_view?users" access_key="users" description="Users" />
+    <item id="time_management" value="Time Management" view="core/grid_view?users" access_key="time_management" description="Time Management" />
+</menu>

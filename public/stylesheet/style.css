@@ -1,0 +1,99 @@
+html,body{
+    box-sizing: border-box;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+.custom-nav{
+    height: 45px !important;
+}
+#icon{
+    cursor: pointer;
+}
+/* General link styling for sidebar items */
+#side-bar-menu ul#menu li span {
+    display: block;
+    padding: 8px 2px; /* Ensure consistent spacing */
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem; /* Match font size */
+    width: 100%; /* Full width for alignment */
+    text-align: left; /* Align text to the left */
+    cursor: pointer;
+}
+
+/* Active state for dropdown items */
+#side-bar-menu ul#menu li span:hover {
+    background-color: #495057; /* Hover effect */
+    color: #fff;
+}
+
+/* Dropdown-specific styles */
+#side-bar-menu .dropdown-menu {
+    display: none; /* Initially hidden */
+    background-color: #343a40;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    width: 100%; /* Full width of the parent */
+}
+
+/* #side-bar-menu .dropdown-menu li {
+    padding: 10px 20px;
+} */
+
+#side-bar-menu {
+    transition: width 0.5s ease-in-out; /* Smooth transition effect */
+    width: 250px; /* Adjust as needed for your design */
+}
+
+#side-bar-menu.collapsed {
+    width: 0; /* Collapsed width */
+    overflow: hidden;
+}
+.sub-menu{
+    list-style: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+.sub-menu.active{
+    max-height: 300px;
+}
+
+#gridViewTableContainer table tbody tr:hover td{
+    background-color: rgb(231, 163, 81) !important; /* Blue background */
+    color: white !important; /*  Change text color */
+    /* font-weight: 800 !important; */
+}
+.modal-body {
+    display: block; /* or flex/grid depending on layout */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    /* padding: 20px; */
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* z-index: 1000; */
+    width: 100vw;
+    height: 100vh
+}
+
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.form-icon{
+    cursor: pointer;
+}
